@@ -1,13 +1,15 @@
 class Solution {
     public int solution(String t, String p) {
-        int length=p.length();
-        
-        int result=0;
+        int answer = 0;
+        int length = p.length();
+        long pValue = Long.parseLong(p);
+
+
         for(int i=0; i<=t.length()-length; i++){
-            if(t.substring(i,i+length).compareTo(p)<=0){
-                result++;
+            if(Long.parseLong(t.substring(i,i+length))<=pValue){
+                answer++;
             }
         }
-        return result;
+        return answer;
     }
 }
