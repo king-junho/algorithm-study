@@ -1,28 +1,32 @@
 import java.util.PriorityQueue;
 
-class Solution {
+public class Solution {
 
     public int solution(int[] scoville, int K) {
-        int count=0;
-        PriorityQueue<Long> pq = new PriorityQueue<>();
-        for(int i=0; i<scoville.length; i++){
-            pq.offer((long)scoville[i]);
+        int answer = 0;
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        for (int i = 0; i < scoville.length; i++) {
+            pq.add(scoville[i]);
         }
 
-        while(pq.size()>1){
-            long first = pq.poll();
-            long second = pq.poll();
+        if (pq.peek() >= K) {
+            return answer;
+        }
+        
+        while (pq.size() >= 2) {
+            int first = pq.poll();
+            int second = pq.poll();
 
-            if(first>=K){
-                return count;
+            int newScoville = first + (second * 2);
+            pq.add(newScoville);
+            answer++;
+
+            if (pq.peek() >= K) {
+                return answer;
             }
-
-            long value = first+(second*2);
-            pq.offer(value);
-
-            count++;
         }
 
-        return pq.peek()>K ? count : -1;
+        return -1;
     }
 }
