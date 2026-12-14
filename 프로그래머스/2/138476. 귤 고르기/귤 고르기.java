@@ -1,24 +1,28 @@
-import java.util.*;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-class Solution {
+public class Solution {
+
     public int solution(int k, int[] tangerine) {
         int answer = 0;
-        int[] count = new int[100000001];
+        Map<Integer, Integer> map = new HashMap<>();
 
-        for(int i=0; i<tangerine.length; i++){
-            count[tangerine[i]]++;
+        for (int i = 0; i < tangerine.length; i++) {
+            map.put(tangerine[i], map.getOrDefault(tangerine[i], 0) + 1);
         }
 
-        Arrays.sort(count);
+        List<Integer> count = map.values().stream().sorted(Comparator.reverseOrder()).toList();
 
-        for(int i=count.length-1; i>=0; i--){
-            k-=count[i];
+        for (int n : count) {
+            k -= n;
             answer++;
-            if(k<=0){
+
+            if (k <= 0) {
                 break;
             }
         }
-
         return answer;
     }
 }
