@@ -1,48 +1,50 @@
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 public class P168 {
-
     public String solution(String number, int k) {
-        StringBuilder stack = new StringBuilder();
+        StringBuffer sb = new StringBuffer();
+        Deque<Integer> stack = new ArrayDeque<>();
 
-        for(int i=0; i<number.length(); i++){
-            char current = number.charAt(i);
-            while(k>0
-                    && !stack.isEmpty()
-                    && stack.charAt(stack.length()-1)<current){
+        for (int i = 0; i < number.length(); i++) {
+            int num = number.charAt(i) - '0';
+
+            while (!stack.isEmpty() && stack.peek() < num && k > 0) {
+                stack.pop();
                 k--;
-                stack.deleteCharAt(stack.length()-1);
             }
 
-            stack.append(current);
+            stack.push(num);
         }
 
-        stack.setLength(stack.length()-k);
+        while (k > 0) {
+            stack.pop();
+            k--;
+        }
 
-
-        return stack.toString();
+        while (!stack.isEmpty()) {
+            sb.append(stack.pollLast());
+        }
+        return sb.toString();
     }
 
-    public static void main(String[] args) throws Exception {
     /*
-    1.20:05 시작 ~ 20:17
-
-    앞자리 숫자가 커야하므로 앞자리 숫자가 제일 크게 시작하는 지점 찾기
-    문자열 처음부터 돌면서
-    (1) 제일 마지막에 있는 숫자랑 비교해서 현재 숫자가 더 크면 마지막 숫자 지우기 k--
-    (2) k가 0보다 클 때까지 반복
-    (3) 이후 남은 문자열은 그대로 넣고
-    (4) k가 0보다 크다면 문자열의 길이는 현재 길이에서 k뺀것만큼 뒤에거 제거하고 출력
-
+    1.20:05 시작 ~ 20:20분 종료
+    앞자리가 크면 클수록 가장 큰 숫자가 됨
+    앞자리 숫자부터 stack에 집어 넣으면서 비어이지 않고 && 앞선 숫자가 지금 넣을 숫자보다 작으면 pop하고 숫자 넣기
+    k개 만큼 다 제거했으면 그 다음 숫자는 순서대로 넣고
+    만약 다 돌았는데 x개 만큼만 제거했다면 n-x개 만큼 뒤에 문자열 제외
 
     2. 시간 & 공간 복잡도
-    시간 복잡도 : O(L) :
-    공간 복잡도 : O(1) :
-
+        시간 복잡도 : O(L) :
+        공간 복잡도 : O(1) :
     3. 자료구조
     */
-        String number = "4177252841";
-        int k =4;
+    public static void main(String[] args) {
+        P168 s = new P168();
 
-        Solution s = new Solution();
+        String number = "1924";
+        int k = 2;
         System.out.println(s.solution(number, k));
-  }
+    }
 }
