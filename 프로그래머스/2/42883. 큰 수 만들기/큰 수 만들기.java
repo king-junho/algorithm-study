@@ -1,24 +1,30 @@
-class Solution {
-    public String solution(String number, int k) {
-        StringBuilder stack = new StringBuilder();
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-        for(int i=0; i<number.length(); i++){
-            char current = number.charAt(i);
-            while(k>0
-                    && !stack.isEmpty()
-                    && stack.charAt(stack.length()-1)<current){
+public class Solution {
+    public String solution(String number, int k) {
+        StringBuffer sb = new StringBuffer();
+        Deque<Integer> stack = new ArrayDeque<>();
+
+        for (int i = 0; i < number.length(); i++) {
+            int num = number.charAt(i) - '0';
+
+            while (!stack.isEmpty() && stack.peek() < num && k > 0) {
+                stack.pop();
                 k--;
-                stack.deleteCharAt(stack.length()-1);
             }
 
-            stack.append(current);
+            stack.push(num);
         }
 
-        stack.setLength(stack.length()-k);
+        while (k > 0) {
+            stack.pop();
+            k--;
+        }
 
-
-        return stack.toString();
+        while (!stack.isEmpty()) {
+            sb.append(stack.pollLast());
+        }
+        return sb.toString();
     }
-
-
 }
