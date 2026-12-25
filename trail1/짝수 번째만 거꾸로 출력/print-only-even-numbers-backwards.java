@@ -1,0 +1,16 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        StringBuffer sb = new StringBuffer();
+        String line = sc.nextLine();
+
+        for (int i = 0; i < line.length(); i++) {
+            if (i % 2 != 0) {
+                sb.append(line.charAt(i));
+            }
+        }
+        System.out.print(sb.reverse().toString());
+    }
+}
